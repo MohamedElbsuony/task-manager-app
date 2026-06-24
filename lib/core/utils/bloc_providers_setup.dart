@@ -1,0 +1,19 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:task_manager/core/di/injection_container.dart';
+import 'package:task_manager/features/auth/presentation/blocs/auth/auth_bloc.dart'; 
+
+class BlocProvidersSetup extends StatelessWidget {
+  const BlocProvidersSetup({super.key, required this.child});
+  final Widget child;
+  @override
+  Widget build(BuildContext context) {
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => sl<AuthBloc>()),
+         
+      ],
+      child: child,
+    );
+  }
+}
