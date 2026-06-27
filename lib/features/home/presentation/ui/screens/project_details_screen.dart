@@ -330,29 +330,32 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                         children: [
                           Row(
                             children: [
-                              CircleAvatar(
-                                radius: 24.r,
-                                backgroundColor: context
-                                    .colors
-                                    .bgPrimary
-                                    .normal
-                                    .defaultColor
-                                    .withAlpha(30),
-                                backgroundImage:
-                                    project.image != null &&
-                                        project.image != '...'
-                                    ? NetworkImage(project.image!)
-                                    : null,
-                                child: project.image == '...'
-                                    ? Icon(
-                                        Icons.work_outline_rounded,
-                                        color: context
-                                            .colors
-                                            .bgPrimary
-                                            .normal
-                                            .defaultColor,
-                                      )
-                                    : null,
+                              Hero(
+                                tag: 'avatar_${project.id}',
+                                child: CircleAvatar(
+                                  radius: 24.r,
+                                  backgroundColor: context
+                                      .colors
+                                      .bgPrimary
+                                      .normal
+                                      .defaultColor
+                                      .withAlpha(30),
+                                  backgroundImage:
+                                      project.image != null &&
+                                          project.image != '...'
+                                      ? NetworkImage(project.image!)
+                                      : null,
+                                  child: project.image == '...'
+                                      ? Icon(
+                                          Icons.work_outline_rounded,
+                                          color: context
+                                              .colors
+                                              .bgPrimary
+                                              .normal
+                                              .defaultColor,
+                                        )
+                                      : null,
+                                ),
                               ),
                               SizedBox(width: 12.w),
                               Expanded(
