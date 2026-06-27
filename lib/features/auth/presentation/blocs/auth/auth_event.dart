@@ -10,14 +10,14 @@ sealed class AuthEvent extends Equatable {
 // check auth event
 // class CheckAuthEvent extends AuthEvent {}
 
-// // login event
-// class LoginEvent extends AuthEvent {
-//   final LoginInput params;
+// login event
+class LoginEvent extends AuthEvent {
+  final LoginInputs params;
 
-//   const LoginEvent(this.params);
-//   @override
-//   List<Object> get props => [params];
-// }
+  const LoginEvent(this.params);
+  @override
+  List<Object> get props => [params];
+}
 
 // // logout event
 // class LogoutEvent extends AuthEvent {

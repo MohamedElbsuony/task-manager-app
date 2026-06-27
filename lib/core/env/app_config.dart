@@ -14,7 +14,7 @@ class AppConfig {
       case Environment.beta:
         return 'https://api-beta.example.com';
       case Environment.prod:
-        return 'https://api.example.com';
+        return 'https://dummyjson.com';
     }
   }
 

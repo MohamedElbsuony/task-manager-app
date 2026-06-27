@@ -116,11 +116,167 @@ abstract class AppLocalizations {
   /// **'Email'**
   String get email;
 
+  /// No description provided for @something_went_wrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get something_went_wrong;
+
+  /// No description provided for @welcome_back.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome Back'**
+  String get welcome_back;
+
+  /// No description provided for @sign_in_sub_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Please sign in to manage your projects.'**
+  String get sign_in_sub_title;
+
+  /// No description provided for @username.
+  ///
+  /// In en, this message translates to:
+  /// **'Username'**
+  String get username;
+
+  /// No description provided for @username_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your dummyjson username'**
+  String get username_hint;
+
   /// No description provided for @password.
   ///
   /// In en, this message translates to:
   /// **'Password'**
   String get password;
+
+  /// No description provided for @password_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password'**
+  String get password_hint;
+
+  /// No description provided for @sign_in.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In'**
+  String get sign_in;
+
+  /// No description provided for @username_required.
+  ///
+  /// In en, this message translates to:
+  /// **'Username is required'**
+  String get username_required;
+
+  /// No description provided for @password_required.
+  ///
+  /// In en, this message translates to:
+  /// **'Password is required'**
+  String get password_required;
+
+  /// No description provided for @no_projects_found.
+  ///
+  /// In en, this message translates to:
+  /// **'No projects found'**
+  String get no_projects_found;
+
+  /// No description provided for @contact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get contact;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
+  /// No description provided for @logout.
+  ///
+  /// In en, this message translates to:
+  /// **'Logout'**
+  String get logout;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @english.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get english;
+
+  /// No description provided for @arabic.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic'**
+  String get arabic;
+
+  /// No description provided for @projects.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects'**
+  String get projects;
+
+  /// No description provided for @project_details.
+  ///
+  /// In en, this message translates to:
+  /// **'Project Details'**
+  String get project_details;
+
+  /// No description provided for @project_tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Project Tasks'**
+  String get project_tasks;
+
+  /// No description provided for @task_done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get task_done;
+
+  /// No description provided for @task_todo.
+  ///
+  /// In en, this message translates to:
+  /// **'To Do'**
+  String get task_todo;
+
+  /// No description provided for @add_task.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Task'**
+  String get add_task;
+
+  /// No description provided for @task_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'What needs to be done?'**
+  String get task_hint;
+
+  /// No description provided for @task_required.
+  ///
+  /// In en, this message translates to:
+  /// **'Task description is required'**
+  String get task_required;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @add.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get add;
 }
 
 class _AppLocalizationsDelegate

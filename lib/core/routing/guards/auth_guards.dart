@@ -8,11 +8,10 @@ class AuthGuard {
   AuthGuard(this.authService);
 
   String? call(BuildContext context, GoRouterState state) {
-
     final loggedIn = authService.loggedIn;
 
     if (!loggedIn && state.fullPath != RoutePaths.login) {
-      return RoutePaths.auth;
+      return RoutePaths.login;
     }
 
     return null;

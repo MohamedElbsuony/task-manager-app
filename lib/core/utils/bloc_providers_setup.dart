@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:task_manager/core/di/injection_container.dart';
-import 'package:task_manager/features/auth/presentation/blocs/auth/auth_bloc.dart'; 
+import 'package:task_manager/features/auth/presentation/blocs/auth/auth_bloc.dart';
+import 'package:task_manager/features/home/presentation/blocs/bloc/tasks_bloc_bloc.dart';
+import 'package:task_manager/features/home/presentation/blocs/projects/projects_bloc.dart';
 
 class BlocProvidersSetup extends StatelessWidget {
   const BlocProvidersSetup({super.key, required this.child});
@@ -11,7 +13,8 @@ class BlocProvidersSetup extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (_) => sl<AuthBloc>()),
-         
+        BlocProvider(create: (_) => sl<ProjectsBloc>()),
+        BlocProvider(create: (_) => sl<TasksBlocBloc>()),
       ],
       child: child,
     );

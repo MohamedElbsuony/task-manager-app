@@ -18,5 +18,83 @@ class AppLocalizationsAr extends AppLocalizations {
   String get email => 'البريد الإلكتروني';
 
   @override
+  String get something_went_wrong => 'حدث خطأ ما، يرجى المحاولة لاحقاً';
+
+  @override
+  String get welcome_back => 'مرحباً بك مجدداً';
+
+  @override
+  String get sign_in_sub_title => 'الرجاء تسجيل الدخول لإدارة مشاريعك.';
+
+  @override
+  String get username => 'اسم المستخدم';
+
+  @override
+  String get username_hint => 'أدخل اسم المستخدم الخاص بك';
+
+  @override
   String get password => 'كلمة المرور';
+
+  @override
+  String get password_hint => 'أدخل كلمة المرور الخاصة بك';
+
+  @override
+  String get sign_in => 'تسجيل الدخول';
+
+  @override
+  String get username_required => 'اسم المستخدم مطلوب';
+
+  @override
+  String get password_required => 'كلمة المرور مطلوبة';
+
+  @override
+  String get no_projects_found => 'لم يتم العثور على مشاريع';
+
+  @override
+  String get contact => 'اتصل بنا';
+
+  @override
+  String get retry => 'اعادة المحاولة';
+
+  @override
+  String get logout => 'تسجيل الخروج';
+
+  @override
+  String get language => 'اللغة';
+
+  @override
+  String get english => 'الانجليزية';
+
+  @override
+  String get arabic => 'العربية';
+
+  @override
+  String get projects => 'المشاريع';
+
+  @override
+  String get project_details => ' تفاصيل المشروع';
+
+  @override
+  String get project_tasks => ' المهام';
+
+  @override
+  String get task_done => 'تمت';
+
+  @override
+  String get task_todo => 'قيد الانتظار';
+
+  @override
+  String get add_task => 'إضافة مهمة';
+
+  @override
+  String get task_hint => 'ما الذي يجب إنجازه؟';
+
+  @override
+  String get task_required => 'وصف المهمة مطلوب';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get add => 'إضافة';
 }
