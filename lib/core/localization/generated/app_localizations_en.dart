@@ -127,4 +127,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dont_have_account => 'Don\'t have an account? Sign Up';
+
+  @override
+  String get home => 'Home';
+
+  @override
+  String get profile => 'Profile';
+
+  @override
+  String get email_or_username => 'Email or Username';
+
+  @override
+  String get email_or_username_hint => 'Enter your username or email';
+
+  @override
+  String get email_or_username_required => 'Email or Username is required';
+
+  @override
+  String get register_subtitle =>
+      'Create an account to start managing your projects.';
+
+  @override
+  String get dark_mode => 'Dark Mode';
+
+  @override
+  String get no_tasks_found => 'No tasks found';
 }

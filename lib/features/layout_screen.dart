@@ -3,7 +3,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:task_manager/core/routing/route_paths.dart';
 import 'package:task_manager/core/theme/app_typography.dart';
+import 'package:task_manager/core/localization/extention.dart';
 import 'package:task_manager/core/theme/extensions/app_theme_extension.dart';
+import 'package:task_manager/core/theme/palette/app_palette.dart';
 
 class LayoutScreen extends StatelessWidget {
   final Widget child;
@@ -13,47 +15,60 @@ class LayoutScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final int currentIndex = _getCurrentIndex(context);
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
 
-    final Color backgroundColor = context.colors.bgPrimary.normal.pressed;
+    // Dark Mode Navigation Bar uses dark grey, Light Mode uses pure white
+    final Color backgroundColor = isDarkMode 
+        ? Colors.grey[850]! 
+        : AppPalette.white;
 
     return Scaffold(
+      backgroundColor: isDarkMode ? Colors.grey[900] : AppPalette.scaffoldBackground,
       body: child,
-      bottomNavigationBar: SafeArea(
-        child: Container(
-          height: 70.h,
-          margin: const EdgeInsets.fromLTRB(24, 0, 24, 16),
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          decoration: BoxDecoration(
-            color: backgroundColor,
-            borderRadius: BorderRadius.circular(24.r),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withAlpha(20),
-                blurRadius: 20,
-                offset: const Offset(0, 10),
-              ),
-            ],
+      bottomNavigationBar: Container(
+        decoration: BoxDecoration(
+          color: backgroundColor,
+          border: Border(
+            top: BorderSide(
+              color: isDarkMode ? Colors.grey[800]! : Colors.grey[200]!,
+              width: 1.w,
+            ),
           ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: [
-              _buildNavItem(
-                context: context,
-                index: 0,
-                currentIndex: currentIndex,
-                icon: Icons.home_rounded,
-                activeIcon: Icons.home_filled,
-                label: 'Home',
-              ),
-              _buildNavItem(
-                context: context,
-                index: 1,
-                currentIndex: currentIndex,
-                icon: Icons.person_outline_rounded,
-                activeIcon: Icons.person_rounded,
-                label: 'Profile',
-              ),
-            ],
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withAlpha(isDarkMode ? 30 : 6),
+              blurRadius: 10,
+              offset: const Offset(0, -4),
+            ),
+          ],
+        ),
+        child: SafeArea(
+          child: Container(
+            height: 60.h,
+            padding: const EdgeInsets.symmetric(horizontal: 24),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                _buildNavItem(
+                  context: context,
+                  index: 0,
+                  currentIndex: currentIndex,
+                  icon: Icons.home_rounded,
+                  activeIcon: Icons.home_filled,
+                  label: context.l10n.home,
+                  isDarkMode: isDarkMode,
+                ),
+                _buildNavItem(
+                  context: context,
+                  index: 1,
+                  currentIndex: currentIndex,
+                  icon: Icons.person_outline_rounded,
+                  activeIcon: Icons.person_rounded,
+                  label: context.l10n.profile,
+                  isDarkMode: isDarkMode,
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -61,7 +76,6 @@ class LayoutScreen extends StatelessWidget {
   }
 
   /// Builds the navigation item for the bottom navigation bar.
-  ///
   Widget _buildNavItem({
     required BuildContext context,
     required int index,
@@ -69,10 +83,18 @@ class LayoutScreen extends StatelessWidget {
     required IconData icon,
     required IconData activeIcon,
     required String label,
+    required bool isDarkMode,
   }) {
     final bool isSelected = currentIndex == index;
-    final Color activeColor = context.colors.bgPrimary.invert.focused;
-    final Color inactiveColor = Colors.white;
+
+    // Premium dynamic colors matching Light and Dark modes
+    final Color activeColor = context.colors.bgPrimary.normal.defaultColor;
+
+    final Color inactiveColor = isDarkMode
+        ? Colors.grey[500]!
+        : Colors.grey[600]!;
+
+    final Color selectedBgColor = context.colors.bgPrimary.normal.defaultColor.withAlpha(isDarkMode ? 40 : 20);
 
     return GestureDetector(
       onTap: () => _onItemTapped(index, context),
@@ -82,7 +104,7 @@ class LayoutScreen extends StatelessWidget {
         curve: Curves.easeInOut,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         decoration: BoxDecoration(
-          color: isSelected ? activeColor.withAlpha(30) : Colors.transparent,
+          color: isSelected ? selectedBgColor : Colors.transparent,
           borderRadius: BorderRadius.circular(16),
         ),
         child: Row(

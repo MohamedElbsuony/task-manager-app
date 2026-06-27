@@ -127,4 +127,29 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dont_have_account => 'ليس لديك حساب؟ سجل الآن';
+
+  @override
+  String get home => 'الرئيسية';
+
+  @override
+  String get profile => 'الملف الشخصي';
+
+  @override
+  String get email_or_username => 'البريد الإلكتروني أو اسم المستخدم';
+
+  @override
+  String get email_or_username_hint => 'أدخل اسم المستخدم أو البريد الإلكتروني';
+
+  @override
+  String get email_or_username_required =>
+      'اسم المستخدم أو البريد الإلكتروني مطلوب';
+
+  @override
+  String get register_subtitle => 'أنشئ حساباً للبدء في إدارة مشاريعك.';
+
+  @override
+  String get dark_mode => 'الوضع المظلم';
+
+  @override
+  String get no_tasks_found => 'لم يتم العثور على مهام';
 }

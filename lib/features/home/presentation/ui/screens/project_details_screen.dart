@@ -470,7 +470,7 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
           padding: EdgeInsets.only(top: 40.h),
           child: Center(
             child: Text(
-              "no tasks found",
+              context.l10n.no_tasks_found,
               style: context.textStyles.titleMedium?.copyWith(
                 fontSize: 14.sp,
                 color: isDarkMode ? Colors.grey[500] : context.colors.bgPrimary.normal.focused.withAlpha(150),

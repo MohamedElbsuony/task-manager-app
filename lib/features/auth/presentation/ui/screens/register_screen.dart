@@ -108,7 +108,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     ),
                     SizedBox(height: 8.h),
                     Text(
-                      "Create an account to start managing your projects.",
+                      context.l10n.register_subtitle,
                       style: context.textStyles.titleMedium?.copyWith(
                         color: context.colors.bgPrimary.normal.focused,
                         height: 1.2,

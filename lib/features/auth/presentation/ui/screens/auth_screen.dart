@@ -140,12 +140,12 @@ class _LoginScreenState extends State<LoginScreen> {
 
                     CustomTextField(
                       controller: _usernameController,
-                      labelText: "Email or Username",
-                      hintText: "Enter your username or email",
+                      labelText: context.l10n.email_or_username,
+                      hintText: context.l10n.email_or_username_hint,
                       prefixIcon: Icons.person_outline_rounded,
                       validator: (val) {
                         if (val == null || val.trim().isEmpty) {
-                          return "Email or Username is required";
+                          return context.l10n.email_or_username_required;
                         }
                         return null;
                       },

@@ -38,5 +38,13 @@
   "name_required": "الاسم مطلوب",
   "sign_up": "تسجيل جديد",
   "already_have_account": "لديك حساب بالفعل؟ سجل دخولك",
-  "dont_have_account": "ليس لديك حساب؟ سجل الآن"
+  "dont_have_account": "ليس لديك حساب؟ سجل الآن",
+  "home": "الرئيسية",
+  "profile": "الملف الشخصي",
+  "email_or_username": "البريد الإلكتروني أو اسم المستخدم",
+  "email_or_username_hint": "أدخل اسم المستخدم أو البريد الإلكتروني",
+  "email_or_username_required": "اسم المستخدم أو البريد الإلكتروني مطلوب",
+  "register_subtitle": "أنشئ حساباً للبدء في إدارة مشاريعك.",
+  "dark_mode": "الوضع المظلم",
+  "no_tasks_found": "لم يتم العثور على مهام"
 }

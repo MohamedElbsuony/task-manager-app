@@ -38,5 +38,13 @@
   "name_required": "Name is required",
   "sign_up": "Sign Up",
   "already_have_account": "Already have an account? Sign In",
-  "dont_have_account": "Don't have an account? Sign Up"
+  "dont_have_account": "Don't have an account? Sign Up",
+  "home": "Home",
+  "profile": "Profile",
+  "email_or_username": "Email or Username",
+  "email_or_username_hint": "Enter your username or email",
+  "email_or_username_required": "Email or Username is required",
+  "register_subtitle": "Create an account to start managing your projects.",
+  "dark_mode": "Dark Mode",
+  "no_tasks_found": "No tasks found"
 }

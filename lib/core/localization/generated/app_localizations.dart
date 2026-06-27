@@ -337,6 +337,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Don\'t have an account? Sign Up'**
   String get dont_have_account;
+
+  /// No description provided for @home.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get home;
+
+  /// No description provided for @profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profile;
+
+  /// No description provided for @email_or_username.
+  ///
+  /// In en, this message translates to:
+  /// **'Email or Username'**
+  String get email_or_username;
+
+  /// No description provided for @email_or_username_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your username or email'**
+  String get email_or_username_hint;
+
+  /// No description provided for @email_or_username_required.
+  ///
+  /// In en, this message translates to:
+  /// **'Email or Username is required'**
+  String get email_or_username_required;
+
+  /// No description provided for @register_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account to start managing your projects.'**
+  String get register_subtitle;
+
+  /// No description provided for @dark_mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark Mode'**
+  String get dark_mode;
+
+  /// No description provided for @no_tasks_found.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks found'**
+  String get no_tasks_found;
 }
 
 class _AppLocalizationsDelegate

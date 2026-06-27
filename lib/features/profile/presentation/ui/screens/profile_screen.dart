@@ -55,7 +55,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         backgroundColor: isDarkMode ? Colors.grey[900] : AppPalette.white,
         elevation: 0,
         title: Text(
-          context.l10n.language == "Language" ? "Profile" : "الملف الشخصي",
+          context.l10n.profile,
           style: context.textStyles.text3XlBold.copyWith(
             fontSize: 22.sp,
             color: isDarkMode ? AppPalette.white : context.colors.bgPrimary.normal.focused,
@@ -154,7 +154,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             color: context.colors.bgPrimary.normal.defaultColor,
                           ),
                           title: Text(
-                            context.l10n.language == "Language" ? "Dark Mode" : "الوضع المظلم",
+                            context.l10n.dark_mode,
                             style: context.textStyles.titleMedium?.copyWith(
                               fontSize: 15.sp,
                               fontWeight: FontWeight.w600,
