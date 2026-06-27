@@ -97,7 +97,7 @@ class TasksBlocBloc extends Bloc<TasksBlocEvent, TasksBlocState> {
     if (state is TasksBlocLoaded) {
       final currentState = state as TasksBlocLoaded;
 
-      // 1) أضف التاسك فوراً في الـ UI
+      // 1) Add task immediately to UI (Optimistic update)
       final optimisticTodo = e.inputs.toOptimisticEntity();
       final optimisticTodos = [
         optimisticTodo,
@@ -105,12 +105,12 @@ class TasksBlocBloc extends Bloc<TasksBlocEvent, TasksBlocState> {
       ];
       emit(TasksBlocLoaded(tasks: currentState.tasks.copyWith(todos: optimisticTodos)));
 
-      // 2) بعد كدا ابعت الـ request
+      // 2) Send api request
       final result = await addTaskBaseUseCases.call(e.inputs);
 
       await result.fold(
         (failure) async {
-          // لو فشل: ارجع للقديم
+          // If failed: revert to previous state
           emit(TasksBlocLoaded(tasks: currentState.tasks));
           emit(TasksBlocAddTaskFailure(
             failure.message,
@@ -118,7 +118,7 @@ class TasksBlocBloc extends Bloc<TasksBlocEvent, TasksBlocState> {
           ));
         },
         (newTodo) async {
-          // لو نجح: استبدل الـ optimistic بالـ real data
+          // If success: replace optimistic entity with real data
           final realTodos = optimisticTodos.map((todo) {
             if (todo.id == -1) return newTodo;
             return todo;

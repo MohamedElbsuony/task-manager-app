@@ -27,20 +27,25 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+
     return Scaffold(
-      backgroundColor: AppPalette.white,
+      backgroundColor: isDarkMode ? Colors.grey[900] : AppPalette.scaffoldBackground,
       appBar: AppBar(
-        backgroundColor: AppPalette.white,
+        backgroundColor: isDarkMode ? Colors.grey[900] : AppPalette.white,
         elevation: 0,
         title: Text(
           context.l10n.projects,
-          style: context.textStyles.text3XlBold.copyWith(fontSize: 22.sp),
+          style: context.textStyles.text3XlBold.copyWith(
+            fontSize: 22.sp,
+            color: isDarkMode ? AppPalette.white : context.colors.bgPrimary.normal.focused,
+          ),
         ),
         actions: [
           IconButton(
             icon: Icon(
               Icons.refresh_rounded,
-              color: context.colors.bgPrimary.normal.focused,
+              color: isDarkMode ? AppPalette.white : context.colors.bgPrimary.normal.focused,
               size: 24.r,
             ),
             onPressed: () {
@@ -173,6 +178,8 @@ class ProjectCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+
     return GestureDetector(
       onTap: () {
         context.pushNamed(
@@ -183,10 +190,10 @@ class ProjectCard extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.all(14.w),
         decoration: BoxDecoration(
-          color: AppPalette.white,
+          color: isDarkMode ? Colors.grey[850] : AppPalette.white,
           borderRadius: BorderRadius.circular(16.r),
           border: Border.all(
-            color: context.colors.bgPrimary.normal.focused.withAlpha(20),
+            color: isDarkMode ? Colors.transparent : context.colors.bgPrimary.normal.focused.withAlpha(20),
           ),
           boxShadow: [
             BoxShadow(
@@ -199,20 +206,23 @@ class ProjectCard extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            CircleAvatar(
-              radius: 28.r,
-              backgroundColor: context.colors.bgPrimary.normal.defaultColor
-                  .withAlpha(30),
-              backgroundImage: project.image != '...'
-                  ? NetworkImage(project.image ?? '')
-                  : null,
-              child: project.image == '...'
-                  ? Icon(
-                      Icons.work_outline_rounded,
-                      color: context.colors.bgPrimary.normal.defaultColor,
-                      size: 24.r,
-                    )
-                  : null,
+            Hero(
+              tag: 'avatar_${project.id}',
+              child: CircleAvatar(
+                radius: 28.r,
+                backgroundColor: context.colors.bgPrimary.normal.defaultColor
+                    .withAlpha(30),
+                backgroundImage: project.image != '...'
+                    ? NetworkImage(project.image ?? '')
+                    : null,
+                child: project.image == '...'
+                    ? Icon(
+                        Icons.work_outline_rounded,
+                        color: context.colors.bgPrimary.normal.defaultColor,
+                        size: 24.r,
+                      )
+                    : null,
+              ),
             ),
             SizedBox(width: 14.w),
             Expanded(
@@ -229,6 +239,7 @@ class ProjectCard extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           style: context.textStyles.text3XlBold.copyWith(
                             fontSize: 16.sp,
+                            color: isDarkMode ? AppPalette.white : context.colors.bgPrimary.normal.focused,
                           ),
                         ),
                       ),
@@ -238,14 +249,15 @@ class ProjectCard extends StatelessWidget {
                           vertical: 4.h,
                         ),
                         decoration: BoxDecoration(
-                          color: context.colors.bgPrimary.normal.focused
-                              .withAlpha(30),
+                          color: isDarkMode
+                              ? context.colors.bgPrimary.normal.defaultColor.withAlpha(40)
+                              : context.colors.bgPrimary.normal.focused.withAlpha(30),
                           borderRadius: BorderRadius.circular(8.r),
                         ),
                         child: Text(
                           project.role ?? '',
                           style: context.textStyles.titleMedium?.copyWith(
-                            color: context.colors.bgPrimary.normal.focused,
+                            color: isDarkMode ? AppPalette.white : context.colors.bgPrimary.normal.focused,
                             fontSize: 10.sp,
                             fontWeight: FontWeight.bold,
                           ),
@@ -259,9 +271,9 @@ class ProjectCard extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: context.textStyles.titleMedium?.copyWith(
-                      color: context.colors.bgPrimary.normal.focused.withAlpha(
-                        150,
-                      ),
+                      color: isDarkMode
+                          ? Colors.grey[400]
+                          : context.colors.bgPrimary.normal.focused.withAlpha(150),
                       fontSize: 13.sp,
                     ),
                   ),
@@ -271,24 +283,21 @@ class ProjectCard extends StatelessWidget {
                       Icon(
                         Icons.domain_rounded,
                         size: 14.r,
-                        color: context.colors.bgPrimary.normal.focused
-                            .withAlpha(120),
+                        color: isDarkMode ? Colors.grey[400] : context.colors.bgPrimary.normal.focused.withAlpha(120),
                       ),
                       SizedBox(width: 4.w),
                       Text(
                         project.company?.department ?? '',
                         style: context.textStyles.titleMedium?.copyWith(
                           fontSize: 12.sp,
-                          color: context.colors.bgPrimary.normal.focused
-                              .withAlpha(150),
+                          color: isDarkMode ? Colors.grey[400] : context.colors.bgPrimary.normal.focused.withAlpha(150),
                         ),
                       ),
                       const Spacer(),
                       Icon(
                         Icons.email_outlined,
                         size: 14.r,
-                        color: context.colors.bgPrimary.normal.focused
-                            .withAlpha(120),
+                        color: isDarkMode ? Colors.grey[400] : context.colors.bgPrimary.normal.focused.withAlpha(120),
                       ),
                       SizedBox(width: 4.w),
                       Text(

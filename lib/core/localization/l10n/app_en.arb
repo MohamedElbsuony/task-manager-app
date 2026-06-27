@@ -28,5 +28,15 @@
   "task_hint": "What needs to be done?",
   "task_required": "Task description is required",
   "cancel": "Cancel",
-  "add": "Add"
+  "add": "Add",
+  "register": "Register",
+  "name": "Full Name",
+  "name_hint": "Enter your full name",
+  "email_hint": "Enter your email address",
+  "email_required": "Email is required",
+  "invalid_email": "Invalid email address",
+  "name_required": "Name is required",
+  "sign_up": "Sign Up",
+  "already_have_account": "Already have an account? Sign In",
+  "dont_have_account": "Don't have an account? Sign Up"
 }

@@ -97,4 +97,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get add => 'Add';
+
+  @override
+  String get register => 'Register';
+
+  @override
+  String get name => 'Full Name';
+
+  @override
+  String get name_hint => 'Enter your full name';
+
+  @override
+  String get email_hint => 'Enter your email address';
+
+  @override
+  String get email_required => 'Email is required';
+
+  @override
+  String get invalid_email => 'Invalid email address';
+
+  @override
+  String get name_required => 'Name is required';
+
+  @override
+  String get sign_up => 'Sign Up';
+
+  @override
+  String get already_have_account => 'Already have an account? Sign In';
+
+  @override
+  String get dont_have_account => 'Don\'t have an account? Sign Up';
 }

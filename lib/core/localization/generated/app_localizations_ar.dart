@@ -97,4 +97,34 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get add => 'إضافة';
+
+  @override
+  String get register => 'إنشاء حساب';
+
+  @override
+  String get name => 'الاسم الكامل';
+
+  @override
+  String get name_hint => 'أدخل اسمك الكامل';
+
+  @override
+  String get email_hint => 'أدخل بريدك الإلكتروني';
+
+  @override
+  String get email_required => 'البريد الإلكتروني مطلوب';
+
+  @override
+  String get invalid_email => 'البريد الإلكتروني غير صالح';
+
+  @override
+  String get name_required => 'الاسم مطلوب';
+
+  @override
+  String get sign_up => 'تسجيل جديد';
+
+  @override
+  String get already_have_account => 'لديك حساب بالفعل؟ سجل دخولك';
+
+  @override
+  String get dont_have_account => 'ليس لديك حساب؟ سجل الآن';
 }

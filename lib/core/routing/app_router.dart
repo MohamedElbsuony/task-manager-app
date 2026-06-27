@@ -6,6 +6,7 @@ import 'package:task_manager/core/routing/route_names.dart';
 import 'package:task_manager/core/routing/route_paths.dart';
 import 'package:task_manager/core/routing/services/auth_service.dart';
 import 'package:task_manager/features/auth/presentation/ui/screens/auth_screen.dart';
+import 'package:task_manager/features/auth/presentation/ui/screens/register_screen.dart';
 import 'package:task_manager/features/home/presentation/ui/screens/home_screen.dart';
 import 'package:task_manager/features/home/presentation/ui/screens/project_details_screen.dart';
 import 'package:task_manager/features/layout_screen.dart';
@@ -28,6 +29,11 @@ class AppRouter {
         path: RoutePaths.login,
         name: RouteNames.login,
         builder: (context, state) => const LoginScreen(),
+      ),
+      GoRoute(
+        path: RoutePaths.register,
+        name: RouteNames.register,
+        builder: (context, state) => const RegisterScreen(),
       ),
 
       ShellRoute(

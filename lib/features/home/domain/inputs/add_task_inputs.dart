@@ -19,7 +19,7 @@ class AddTaskInputs {
     };
   }
 
-  /// بيعمل entity مؤقتة بـ id = -1 عشان الـ optimistic update
+  /// Creates a temporary entity with id = -1 for optimistic UI updates
   TodosEntity toOptimisticEntity() {
     return TodosEntity(
       id: -1,

@@ -28,7 +28,7 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
     );
   }
 
-  void _showAddTaskDialog() {
+  void _showAddTaskDialog(bool isDarkMode) {
     final TextEditingController controller = TextEditingController();
     final formKey = GlobalKey<FormState>();
 
@@ -41,7 +41,7 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
           insetPadding: EdgeInsets.symmetric(horizontal: 20.w),
           child: Container(
             decoration: BoxDecoration(
-              color: AppPalette.white,
+              color: isDarkMode ? Colors.grey[850] : AppPalette.white,
               borderRadius: BorderRadius.circular(20.r),
               boxShadow: [
                 BoxShadow(
@@ -79,15 +79,17 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                         child: Text(
                           context.l10n.add_task,
                           style: context.textStyles.text3XlBold
-                              .copyWith(fontSize: 18.sp),
+                              .copyWith(
+                            fontSize: 18.sp,
+                            color: isDarkMode ? AppPalette.white : context.colors.bgPrimary.normal.focused,
+                          ),
                         ),
                       ),
                       GestureDetector(
                         onTap: () => Navigator.pop(dialogContext),
                         child: Icon(
                           Icons.close_rounded,
-                          color: context.colors.bgPrimary.normal.focused
-                              .withAlpha(120),
+                          color: isDarkMode ? Colors.grey[400] : context.colors.bgPrimary.normal.focused.withAlpha(120),
                           size: 20.r,
                         ),
                       ),
@@ -103,30 +105,26 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                     textCapitalization: TextCapitalization.sentences,
                     style: context.textStyles.titleMedium?.copyWith(
                       fontSize: 14.sp,
-                      color: context.colors.bgPrimary.normal.focused,
+                      color: isDarkMode ? AppPalette.white : context.colors.bgPrimary.normal.focused,
                     ),
                     decoration: InputDecoration(
                       hintText: context.l10n.task_hint,
                       hintStyle: context.textStyles.titleMedium?.copyWith(
                         fontSize: 14.sp,
-                        color: context.colors.bgPrimary.normal.focused
-                            .withAlpha(80),
+                        color: isDarkMode ? Colors.grey[500] : context.colors.bgPrimary.normal.focused.withAlpha(80),
                       ),
                       filled: true,
-                      fillColor: context.colors.bgPrimary.normal.focused
-                          .withAlpha(8),
+                      fillColor: isDarkMode ? Colors.grey[800] : context.colors.bgPrimary.normal.focused.withAlpha(8),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12.r),
                         borderSide: BorderSide(
-                          color: context.colors.bgPrimary.normal.focused
-                              .withAlpha(30),
+                          color: isDarkMode ? Colors.grey[700]! : context.colors.bgPrimary.normal.focused.withAlpha(30),
                         ),
                       ),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12.r),
                         borderSide: BorderSide(
-                          color: context.colors.bgPrimary.normal.focused
-                              .withAlpha(30),
+                          color: isDarkMode ? Colors.grey[700]! : context.colors.bgPrimary.normal.focused.withAlpha(30),
                         ),
                       ),
                       focusedBorder: OutlineInputBorder(
@@ -167,8 +165,7 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                           style: OutlinedButton.styleFrom(
                             padding: EdgeInsets.symmetric(vertical: 12.h),
                             side: BorderSide(
-                              color: context.colors.bgPrimary.normal.focused
-                                  .withAlpha(60),
+                              color: isDarkMode ? Colors.grey[700]! : context.colors.bgPrimary.normal.focused.withAlpha(60),
                             ),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12.r),
@@ -178,8 +175,7 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                             context.l10n.cancel,
                             style: context.textStyles.titleMedium?.copyWith(
                               fontSize: 14.sp,
-                              color: context.colors.bgPrimary.normal.focused
-                                  .withAlpha(160),
+                              color: isDarkMode ? Colors.grey[400] : context.colors.bgPrimary.normal.focused.withAlpha(160),
                             ),
                           ),
                         ),
@@ -234,6 +230,7 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     final project = widget.projectData;
     final String projectTitle =
         '${project.firstName ?? ''} ${project.lastName ?? ''}';
@@ -241,28 +238,31 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
     final String department = project.company?.department ?? '';
 
     return Scaffold(
-      backgroundColor: AppPalette.white,
+      backgroundColor: isDarkMode ? Colors.grey[900] : AppPalette.scaffoldBackground,
       appBar: AppBar(
-        backgroundColor: AppPalette.white,
+        backgroundColor: isDarkMode ? Colors.grey[900] : AppPalette.white,
         elevation: 0,
         leading: IconButton(
           icon: Icon(
             Icons.arrow_back_ios_new_rounded,
-            color: context.colors.bgPrimary.normal.focused,
+            color: isDarkMode ? AppPalette.white : context.colors.bgPrimary.normal.focused,
             size: 20.r,
           ),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
           context.l10n.project_details,
-          style: context.textStyles.text3XlBold.copyWith(fontSize: 20.sp),
+          style: context.textStyles.text3XlBold.copyWith(
+            fontSize: 20.sp,
+            color: isDarkMode ? AppPalette.white : context.colors.bgPrimary.normal.focused,
+          ),
         ),
       ),
       floatingActionButton: BlocBuilder<TasksBlocBloc, TasksBlocState>(
         builder: (context, state) {
           if (state is TasksBlocLoaded || state is TasksBlocAddTaskFailure) {
             return FloatingActionButton(
-              onPressed: _showAddTaskDialog,
+              onPressed: () => _showAddTaskDialog(isDarkMode),
               backgroundColor: context.colors.bgPrimary.normal.defaultColor,
               elevation: 4,
               shape: RoundedRectangleBorder(
@@ -312,11 +312,10 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                     child: Container(
                       padding: EdgeInsets.all(16.w),
                       decoration: BoxDecoration(
-                        color: AppPalette.white,
+                        color: isDarkMode ? Colors.grey[850] : AppPalette.white,
                         borderRadius: BorderRadius.circular(16.r),
                         border: Border.all(
-                          color: context.colors.bgPrimary.normal.focused
-                              .withAlpha(20),
+                          color: isDarkMode ? Colors.transparent : context.colors.bgPrimary.normal.focused.withAlpha(20),
                         ),
                         boxShadow: [
                           BoxShadow(
@@ -362,24 +361,20 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                                   children: [
                                     Text(
                                       projectTitle,
-                                      style: context.textStyles.text3XlBold
-                                          .copyWith(fontSize: 18.sp),
+                                      style: context.textStyles.text3XlBold.copyWith(
+                                        fontSize: 18.sp,
+                                        color: isDarkMode ? AppPalette.white : context.colors.bgPrimary.normal.focused,
+                                      ),
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                     ),
                                     SizedBox(height: 4.h),
                                     Text(
                                       companyName,
-                                      style: context.textStyles.titleMedium
-                                          ?.copyWith(
-                                            fontSize: 13.sp,
-                                            color: context
-                                                .colors
-                                                .bgPrimary
-                                                .normal
-                                                .focused
-                                                .withAlpha(150),
-                                          ),
+                                      style: context.textStyles.titleMedium?.copyWith(
+                                        fontSize: 13.sp,
+                                        color: isDarkMode ? Colors.grey[400] : context.colors.bgPrimary.normal.focused.withAlpha(150),
+                                      ),
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                     ),
@@ -396,16 +391,14 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                               Icon(
                                 Icons.domain_rounded,
                                 size: 16.r,
-                                color: context.colors.bgPrimary.normal.focused
-                                    .withAlpha(120),
+                                color: isDarkMode ? Colors.grey[400] : context.colors.bgPrimary.normal.focused.withAlpha(120),
                               ),
                               SizedBox(width: 6.w),
                               Text(
                                 department,
                                 style: context.textStyles.titleMedium?.copyWith(
                                   fontSize: 13.sp,
-                                  color: context.colors.bgPrimary.normal.focused
-                                      .withAlpha(180),
+                                  color: isDarkMode ? Colors.grey[400] : context.colors.bgPrimary.normal.focused.withAlpha(180),
                                 ),
                               ),
                             ],
@@ -426,6 +419,7 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                       context.l10n.project_tasks,
                       style: context.textStyles.text3XlBold.copyWith(
                         fontSize: 18.sp,
+                        color: isDarkMode ? AppPalette.white : context.colors.bgPrimary.normal.focused,
                       ),
                     ),
                   ),
@@ -446,16 +440,16 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                         child: Text(
                           state.message,
                           style: context.textStyles.titleMedium?.copyWith(
-                            color: context.colors.bgPrimary.normal.focused,
+                            color: isDarkMode ? AppPalette.white : context.colors.bgPrimary.normal.focused,
                           ),
                         ),
                       ),
                     ),
                   )
                 else if (state is TasksBlocLoaded)
-                  _buildTasksList(state.tasks.todos ?? [])
+                  _buildTasksList(state.tasks.todos ?? [], isDarkMode)
                 else if (state is TasksBlocAddTaskFailure)
-                  _buildTasksList(state.tasks.todos ?? []),
+                  _buildTasksList(state.tasks.todos ?? [], isDarkMode),
               ],
             );
           },
@@ -464,7 +458,7 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
     );
   }
 
-  Widget _buildTasksList(List todos) {
+  Widget _buildTasksList(List todos, bool isDarkMode) {
     final tasksList = todos;
 
     if (tasksList.isEmpty) {
@@ -476,7 +470,7 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
               "no tasks found",
               style: context.textStyles.titleMedium?.copyWith(
                 fontSize: 14.sp,
-                color: context.colors.bgPrimary.normal.focused.withAlpha(150),
+                color: isDarkMode ? Colors.grey[500] : context.colors.bgPrimary.normal.focused.withAlpha(150),
               ),
             ),
           ),
@@ -496,10 +490,10 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
             child: Container(
               padding: EdgeInsets.all(14.w),
               decoration: BoxDecoration(
-                color: AppPalette.white,
+                color: isDarkMode ? Colors.grey[850] : AppPalette.white,
                 borderRadius: BorderRadius.circular(12.r),
                 border: Border.all(
-                  color: context.colors.bgPrimary.normal.focused.withAlpha(15),
+                  color: isDarkMode ? Colors.transparent : context.colors.bgPrimary.normal.focused.withAlpha(15),
                 ),
               ),
               child: Row(
@@ -521,9 +515,7 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                           : Icons.radio_button_unchecked_rounded,
                       color: isCompleted
                           ? context.colors.bgPrimary.normal.defaultColor
-                          : context.colors.bgPrimary.normal.focused.withAlpha(
-                              100,
-                            ),
+                          : isDarkMode ? Colors.grey[500] : context.colors.bgPrimary.normal.focused.withAlpha(100),
                       size: 22.r,
                     ),
                   ),
@@ -537,10 +529,8 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                             ? TextDecoration.lineThrough
                             : null,
                         color: isCompleted
-                            ? context.colors.bgPrimary.normal.focused.withAlpha(
-                                120,
-                              )
-                            : context.colors.bgPrimary.normal.focused,
+                            ? isDarkMode ? Colors.grey[500] : context.colors.bgPrimary.normal.focused.withAlpha(120)
+                            : isDarkMode ? AppPalette.white : context.colors.bgPrimary.normal.focused,
                       ),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
@@ -556,9 +546,7 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                       color: isCompleted
                           ? context.colors.bgPrimary.normal.defaultColor
                                 .withAlpha(20)
-                          : context.colors.bgPrimary.normal.focused.withAlpha(
-                              20,
-                            ),
+                          : isDarkMode ? Colors.grey[800] : context.colors.bgPrimary.normal.focused.withAlpha(20),
                       borderRadius: BorderRadius.circular(6.r),
                     ),
                     child: Text(
@@ -570,7 +558,7 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                         fontWeight: FontWeight.bold,
                         color: isCompleted
                             ? context.colors.bgPrimary.normal.defaultColor
-                            : context.colors.bgPrimary.normal.focused,
+                            : isDarkMode ? Colors.grey[400] : context.colors.bgPrimary.normal.focused,
                       ),
                     ),
                   ),

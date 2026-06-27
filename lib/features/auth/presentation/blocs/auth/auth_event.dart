@@ -19,6 +19,15 @@ class LoginEvent extends AuthEvent {
   List<Object> get props => [params];
 }
 
+// register event
+class RegisterEvent extends AuthEvent {
+  final RegisterInputs params;
+
+  const RegisterEvent(this.params);
+  @override
+  List<Object> get props => [params];
+}
+
 // // logout event
 // class LogoutEvent extends AuthEvent {
 //   const LogoutEvent();

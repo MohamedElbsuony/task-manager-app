@@ -53,4 +53,5 @@ enum AuthStatus {
   unauthenticated,
   failure,
   error,
+  registered,
 }

@@ -10,6 +10,11 @@ void registerUseCases() {
     () => LoginImplUseCase(authBaseRepo: sl()),
   );
 
+  // register use case
+  sl.registerLazySingleton<RegisterBaseUseCases>(
+    () => RegisterImplUseCase(authBaseRepo: sl()),
+  );
+
   // projects use case
   sl.registerLazySingleton<GetProjectsBaseUseCases>(
     () => GetProjectsImplUseCase(homeBaseRepo: sl()),
