@@ -1,8 +1,6 @@
 import 'package:task_manager/core/di/injection_container.dart';
-import 'package:task_manager/features/auth/domain/use_cases/auth_base_use_cases.dart';
-import 'package:task_manager/features/auth/domain/use_cases/auth_impl_use_cases.dart';
-import 'package:task_manager/features/home/domain/use_cases/home_base_use_cases.dart';
-import 'package:task_manager/features/home/domain/use_cases/home_impl_use_cases.dart';
+import 'package:task_manager/features/auth/auth.dart';
+import 'package:task_manager/features/home/home.dart';
 
 void registerUseCases() {
   // login use case

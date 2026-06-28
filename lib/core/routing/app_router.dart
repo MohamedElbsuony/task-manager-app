@@ -5,12 +5,10 @@ import 'package:task_manager/core/routing/my_route_observer.dart';
 import 'package:task_manager/core/routing/route_names.dart';
 import 'package:task_manager/core/routing/route_paths.dart';
 import 'package:task_manager/core/routing/services/auth_service.dart';
-import 'package:task_manager/features/auth/presentation/ui/screens/auth_screen.dart';
-import 'package:task_manager/features/auth/presentation/ui/screens/register_screen.dart';
-import 'package:task_manager/features/home/presentation/ui/screens/home_screen.dart';
-import 'package:task_manager/features/home/presentation/ui/screens/project_details_screen.dart';
+import 'package:task_manager/features/auth/auth.dart';
+import 'package:task_manager/features/home/home.dart';
 import 'package:task_manager/features/layout_screen.dart';
-import 'package:task_manager/features/profile/presentation/ui/screens/profile_screen.dart';
+import 'package:task_manager/features/profile/profile.dart';
 
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
